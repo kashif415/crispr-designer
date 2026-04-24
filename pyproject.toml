@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crispr-designer"
+version = "0.1.0"
+description = "CRISPR guide RNA design with on/off-target scoring"
+authors = [{name = "Kashif Saleem", email = "kashif415@users.noreply.github.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "biopython>=1.81",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyfaidx>=0.7",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+bowtie = []  # bowtie is installed via conda
+ml = ["scikit-learn>=1.3", "xgboost>=1.7"]
+viz = ["matplotlib>=3.7", "seaborn>=0.12"]
+all = ["crispr-designer[ml,viz]"]
+dev = ["pytest", "pytest-cov", "black", "ruff"]
+
+[project.scripts]
+crispr-design = "crispr_designer.cli:main"
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B"]
